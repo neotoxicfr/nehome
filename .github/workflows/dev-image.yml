@@ -2,11 +2,11 @@ name: dev-image
 
 # Publishes ghcr.io/<owner>/nehome:dev whenever dev moves. Auto-merges are
 # made with GITHUB_TOKEN and trigger no push workflow, so this also runs when
-# a pull request's ci or review gate completes, waits for dev to move (the
+# a pull request's ci completes, waits for dev to move (the
 # merge), and builds only if :dev is not already at the head of dev.
 on:
   workflow_run:
-    workflows: [ci, review-gate]
+    workflows: [ci]
     types: [completed]
   push:
     branches: [dev]
@@ -36,7 +36,7 @@ jobs:
             | jq -r '.. | .Labels? // empty | .["org.opencontainers.image.revision"] // empty' | head -1)
           devhead() { git ls-remote "https://github.com/$GITHUB_REPOSITORY" refs/heads/dev | cut -f1; }
           sha=$(devhead)
-          # After a ci or review-gate run, wait up to 5 min for the merge to move dev.
+          # After a ci run, wait up to 5 min for the merge to move dev.
           if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
             start=$sha
             for i in $(seq 20); do sha=$(devhead); [ "$sha" != "$start" ] && break; sleep 15; done
