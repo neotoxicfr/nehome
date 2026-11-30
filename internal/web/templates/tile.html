@@ -25,8 +25,8 @@
   <span class="label" title="{{$f.Label}}">{{$f.Label}}</span>
   {{if not $f.Has}}<span class="val muted">…</span><span class="gfx"></span>
   {{else if or (eq (print $f.Kind) "stat") (eq (print $f.Kind) "meter") (eq (print $f.Kind) "spark")}}<span class="val"><span class="main">{{$f.Text}}</span>{{if $f.Sub}} <small>{{$f.Sub}}</small>{{end}}</span>
-  <span class="gfx">{{if eq (print $f.Kind) "meter"}}<meter min="0" max="100" low="75" high="90" optimum="0" value="{{pct $f.Pct}}"></meter>{{else if eq (print $f.Kind) "spark"}}{{spark $f.Points}}{{end}}</span>
-  {{else if eq (print $f.Kind) "bars"}}<div class="bars">{{range $f.Bars}}<div class="bar{{if .Level}} lvl-{{.Level}}{{end}}"><span class="bl">{{.Label}}</span><small class="bt">{{.Text}}</small><span class="gfx"><meter min="0" max="100" low="75" high="90" optimum="0" value="{{pct .Pct}}"></meter></span></div>{{end}}</div>
+  <span class="gfx">{{if eq (print $f.Kind) "meter"}}<meter min="0" max="100" {{meterBounds $f.Level}} optimum="0" value="{{pct $f.Pct}}"></meter>{{else if eq (print $f.Kind) "spark"}}{{spark $f.Points}}{{end}}</span>
+  {{else if eq (print $f.Kind) "bars"}}<div class="bars">{{range $f.Bars}}<div class="bar{{if .Level}} lvl-{{.Level}}{{end}}"><span class="bl">{{.Label}}</span><small class="bt">{{.Text}}</small><span class="gfx"><meter min="0" max="100" {{meterBounds .Level}} optimum="0" value="{{pct .Pct}}"></meter></span></div>{{end}}</div>
   {{else if eq (print $f.Kind) "table"}}
     {{if not $f.Rows}}<span class="val muted">{{if $f.Text}}{{$f.Text}}{{else}}rien{{end}}</span>
     {{else}}{{$rows := $f.Rows}}{{if $compact}}{{$rows = limit 4 $f.Rows}}{{end}}

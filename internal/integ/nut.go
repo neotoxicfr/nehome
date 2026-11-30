@@ -155,7 +155,7 @@ func nutValues(v map[string]string) tile.Values {
 	if c, ok := num("battery.charge"); ok {
 		low, okLow := num("battery.charge.low")
 		warn, okWarn := num("battery.charge.warning")
-		lvl := ""
+		lvl := "ok" // pleine = vert ; sans ce niveau la jauge suivrait les seuils « plus c'est haut, pire c'est »
 		switch {
 		case okLow && c <= low:
 			lvl = "crit"

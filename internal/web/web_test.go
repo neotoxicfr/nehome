@@ -144,3 +144,12 @@ func TestSpark(t *testing.T) {
 		t.Fatalf("courbe : %s", s)
 	}
 }
+
+// Une batterie pleine (niveau ok) ne doit pas prendre la couleur « crit » des seuils 75/90.
+func TestMeterBounds(t *testing.T) {
+	for lvl, want := range map[string]string{"ok": `low="100" high="100"`, "warn": `low="0.01" high="100"`, "crit": `low="0.01" high="0.01"`, "": `low="75" high="90"`} {
+		if got := string(meterBounds(lvl)); got != want {
+			t.Errorf("%q : %s, attendu %s", lvl, got, want)
+		}
+	}
+}
