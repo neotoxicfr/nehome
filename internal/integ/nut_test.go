@@ -74,7 +74,7 @@ func TestNUT(t *testing.T) {
 			t.Errorf("%s = %q, attendu %q", id, v[id].Text, want)
 		}
 	}
-	if v["status"].Level != "ok" || v["load"].Sub != "≈ 108 W sur 540" {
+	if v["status"].Level != "ok" || v["charge"].Level != "ok" || v["load"].Sub != "≈ 108 W sur 540" {
 		t.Errorf("état %+v, charge %+v", v["status"], v["load"])
 	}
 }
